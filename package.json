@@ -1,0 +1,10 @@
+{
+  "name": "theedgeconstruction",
+  "private": true,
+  "description": "Static site for The Edge Construction Co. The only server-side code is netlify/functions.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@netlify/blobs": "^11.0.1"
+  }
+}

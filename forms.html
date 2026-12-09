@@ -85,6 +85,37 @@
     .file-link:hover { background:rgba(17,100,194,.32); }
     .sub-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
 
+    /* ── Worth a look: flags and reviewer votes */
+    .wal-card { grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:space-between; gap:20px; border-color:rgba(168,152,92,.45); background:linear-gradient(120deg,rgba(168,152,92,.14),rgba(168,152,92,.04)); }
+    .wal-card:hover { border-color:rgba(194,176,112,.8); background:linear-gradient(120deg,rgba(168,152,92,.2),rgba(168,152,92,.07)); }
+    .wal-card .fc-icon { background:rgba(168,152,92,.22); color:#D9CC9C; }
+    .wal-card .fc-where { color:var(--dim); max-width:520px; }
+    .wal-card .fc-stats { border:0; padding:0; }
+    .wal-note { font-size:12.5px; color:var(--dim); margin:-4px 0 14px; display:flex; align-items:center; gap:8px; }
+    .wal-note .spinner { width:14px; height:14px; border-width:2px; margin:0; }
+    .chip { display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; white-space:nowrap; margin-right:8px; vertical-align:1px; }
+    .chip-priority { background:rgba(168,152,92,.22); color:#E5D9AC; }
+    .chip-spam { background:rgba(255,255,255,.06); color:var(--faint); }
+    .chip-form { background:rgba(17,100,194,.18); color:#a9cdf5; }
+    .chip-done { background:rgba(80,180,120,.16); color:#9ee0b6; }
+    .sub.is-spam .sub-who, .sub.is-spam .sub-sum { opacity:.55; }
+    .why { margin-top:14px; padding:12px 14px; border-radius:8px; background:rgba(168,152,92,.1); border:1px solid rgba(168,152,92,.25); font-size:13.5px; color:var(--ink); line-height:1.5; }
+    .why.spam { background:rgba(255,255,255,.03); border-color:var(--line); color:var(--dim); }
+    .why b { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#D9CC9C; display:block; margin-bottom:3px; }
+    .why.spam b { color:var(--faint); }
+    .vote { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .vote .q { font-size:12.5px; color:var(--dim); margin-right:4px; }
+    .btn-yes { background:rgba(80,180,120,.18); color:#bdf0cf; border:1px solid rgba(80,180,120,.35); }
+    .btn-yes:hover { background:rgba(80,180,120,.3); }
+    .btn-no { background:rgba(255,255,255,.04); color:var(--dim); border:1px solid var(--line); }
+    .btn-no:hover { color:#fff; border-color:rgba(255,255,255,.25); }
+    .btn-link { background:none; border:0; color:var(--faint); font:600 12px 'Inter',system-ui,sans-serif; cursor:pointer; text-decoration:underline; padding:4px 2px; }
+    .btn-link:hover { color:#fff; }
+    .voted { font-size:13px; color:#9ee0b6; display:inline-flex; align-items:center; gap:6px; }
+    .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+    .tab { background:transparent; border:1px solid var(--line); color:var(--dim); border-radius:999px; padding:7px 14px; font:600 12.5px 'Inter',system-ui,sans-serif; cursor:pointer; }
+    .tab.on { background:rgba(168,152,92,.2); border-color:rgba(168,152,92,.5); color:#fff; }
+
     .msg { text-align:center; color:var(--dim); padding:60px 20px; font-size:14px; }
     .msg.err { color:#ff9a9a; }
     .spinner { width:28px; height:28px; border:3px solid rgba(255,255,255,.12); border-top-color:var(--blue); border-radius:50%; margin:0 auto 14px; animation:spin .8s linear infinite; }
@@ -166,7 +197,10 @@
     chev:     '<polyline points="9 18 15 12 9 6"/>',
     search:   '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
     file:     '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
-    reply:    '<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>'
+    reply:    '<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
+    flag:     '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+    check:    '<polyline points="20 6 9 17 4 12"/>',
+    x:        '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
   };
   function icon(name, cls) {
     return '<svg class="' + (cls || 'i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.form) + '</svg>';
@@ -264,6 +298,7 @@
   function route(prefetchedOverview) {
     var name = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (prefetchedOverview) prefetchedOverview.forms.forEach(function (f) { formIds[f.name] = f.id; });
+    if (name === WAL) return loadFlagged();
     if (name) return loadDetail(name);
     if (prefetchedOverview) return renderOverview(prefetchedOverview);
     loadOverview();
@@ -271,6 +306,8 @@
   window.addEventListener('hashchange', function () { if (getPw()) route(); });
 
   var formIds = {}; // name -> id, filled by the overview
+  var WAL = 'worth-a-look';
+  var reading = false; // a background read of unread submissions is running
 
   function loadOverview() {
     loading('Loading forms…');
@@ -297,15 +334,52 @@
         '</div></button>';
     }).join('');
 
+    var wal = '';
+    if (data.triage && data.flagged) {
+      var fl = data.flagged;
+      wal = '<button type="button" class="form-card wal-card" data-name="' + WAL + '">' +
+        '<div class="fc-top"><div class="fc-icon">' + icon('flag') + '</div>' +
+        '<div><div class="fc-title">Worth a Look</div><div class="fc-where">Submissions across every form that look like real leads or strong candidates. ' +
+        (fl.spam ? fl.spam + ' that look like spam or sales pitches are marked in each&nbsp;form.' : 'Spam and sales pitches are marked in each&nbsp;form.') + '</div></div></div>' +
+        '<div class="fc-stats">' +
+          '<div class="stat"><div class="n">' + fl.unreviewed + '</div><div class="l">To review</div></div>' +
+          '<div class="stat"><div class="n">' + fl.count + '</div><div class="l">Flagged</div></div>' +
+        '</div></button>';
+    }
+
     app.innerHTML =
       '<div class="bar"><span class="note">' + forms.length + ' forms &middot; ' + total + ' submissions &middot; checked ' + esc(fmtDate(data.checkedAt, true)) + '</span>' +
       '<button type="button" class="btn btn-ghost" id="refresh">' + icon('refresh', 'i-sm') + 'Refresh</button></div>' +
-      '<div class="forms">' + cards + '</div>';
+      (data.triage && data.pending ? '<div class="wal-note" id="wal-note"><div class="spinner"></div>Reading ' + data.pending + ' submission' + (data.pending === 1 ? '' : 's') + ' to flag the ones worth a look…</div>' : '') +
+      '<div class="forms">' + wal + cards + '</div>';
+    if (data.triage && data.pending) readUnread();
 
     document.getElementById('refresh').onclick = loadOverview;
     app.querySelectorAll('.form-card:not(.empty)').forEach(function (b) {
       b.onclick = function () { location.hash = encodeURIComponent(b.getAttribute('data-name')); };
     });
+  }
+
+  // Read unread submissions a few at a time, then refresh the overview counts
+  function readUnread() {
+    if (reading) return;
+    reading = true;
+    var step = function () {
+      call({ action: 'triage' }).then(function (d) {
+        var note = document.getElementById('wal-note');
+        if (d.remaining > 0 && d.done > 0) {
+          if (note) note.innerHTML = '<div class="spinner"></div>Reading ' + d.remaining + ' more submission' + (d.remaining === 1 ? '' : 's') + '…';
+          return step();
+        }
+        reading = false;
+        if (!location.hash) loadOverview();
+      }).catch(function (err) {
+        reading = false;
+        var note = document.getElementById('wal-note');
+        if (note) note.textContent = err.auth ? '' : 'Flagging paused: ' + err.message;
+      });
+    };
+    step();
   }
 
   function loadDetail(name) {
@@ -338,42 +412,159 @@
     return parts.join(' · ').slice(0, 220);
   }
 
+  // The flag line and the reviewer's vote buttons for one submission
+  function chipFor(t) {
+    if (!t) return '';
+    if (t.vote === 'flag' || t.verdict === 'priority') return '<span class="chip chip-priority">' + icon('flag', 'i-sm') + 'Worth a look</span>';
+    if (t.verdict === 'spam') return '<span class="chip chip-spam">Likely spam</span>';
+    return '';
+  }
+  function whyFor(t) {
+    if (!t || !t.reason) return '';
+    var spam = t.verdict === 'spam';
+    var label = t.verdict === 'priority' ? 'Why it was flagged' : spam ? 'Why it looks like spam' : 'Auto-check';
+    return '<div class="why' + (spam ? ' spam' : '') + '"><b>' + label + '</b>' + esc(t.reason) + '</div>';
+  }
+  function voteFor(t, formId, id) {
+    if (!t) return '';
+    var attrs = ' data-form="' + esc(formId) + '" data-id="' + esc(id) + '"';
+    var flagged = t.verdict === 'priority';
+    if (t.vote) {
+      var said = { yes: 'You marked this a good flag.', no: 'You said to skip ones like this.', flag: 'You said to flag ones like this.' }[t.vote];
+      return '<div class="vote"><span class="voted">' + icon('check', 'i-sm') + esc(said) + '</span>' +
+        '<button type="button" class="btn-link js-vote"' + attrs + ' data-vote="clear">Undo</button></div>';
+    }
+    if (flagged) {
+      return '<div class="vote"><span class="q">Good flag?</span>' +
+        '<button type="button" class="btn btn-yes js-vote"' + attrs + ' data-vote="yes">' + icon('check', 'i-sm') + 'Yes, good flag</button>' +
+        '<button type="button" class="btn btn-no js-vote"' + attrs + ' data-vote="no">' + icon('x', 'i-sm') + 'No, skip ones like this</button></div>';
+    }
+    return '<div class="vote"><button type="button" class="btn-link js-vote"' + attrs + ' data-vote="flag">' + icon('flag', 'i-sm') + ' This should have been flagged: flag ones like this</button></div>';
+  }
+  function bindVotes(after) {
+    app.querySelectorAll('.js-vote').forEach(function (b) {
+      b.onclick = function (e) {
+        e.stopPropagation();
+        var wrap = b.parentNode;
+        wrap.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+        call({ action: 'vote', formId: b.getAttribute('data-form'), id: b.getAttribute('data-id'), vote: b.getAttribute('data-vote') })
+          .then(function () { after(b.getAttribute('data-id'), b.getAttribute('data-vote'), wrap); })
+          .catch(function (err) {
+            wrap.querySelectorAll('button').forEach(function (x) { x.disabled = false; });
+            if (err.auth) return showGate('Incorrect password. Try again.');
+            var msg = wrap.querySelector('.vote-err') || wrap.appendChild(document.createElement('span'));
+            msg.className = 'vote-err'; msg.style.cssText = 'font-size:12.5px;color:#ff9a9a';
+            msg.textContent = "Couldn't save that. Try again.";
+          });
+      };
+    });
+  }
+  // After a vote, redraw just that submission's flag area
+  function applyVote(list, id, vote, wrap, formId) {
+    list.forEach(function (s) {
+      if (s.id !== id) return;
+      s.triage = s.triage || {};
+      if (vote === 'clear') delete s.triage.vote; else s.triage.vote = vote;
+      var tmp = document.createElement('div');
+      tmp.innerHTML = voteFor(s.triage, formId, id);
+      wrap.replaceWith(tmp.firstChild);
+    });
+  }
+
+  function subCard(s, fields, m, formId, extraChip) {
+    var v = s.values;
+    var dl = fields.map(function (f) {
+      var val = v[f.name];
+      var dd;
+      if (s.files[f.name]) {
+        dd = '<a class="file-link" href="' + esc(s.files[f.name].url) + '" target="_blank" rel="noopener">' + icon('file', 'i-sm') + esc(s.files[f.name].filename) + '</a>';
+      } else if (!val) {
+        dd = '<span class="blank">—</span>';
+      } else if (f.name === 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        dd = '<a href="mailto:' + esc(val) + '">' + esc(val) + '</a>';
+      } else {
+        dd = esc(val);
+      }
+      return '<dt>' + esc(f.title) + '</dt><dd>' + dd + '</dd>';
+    }).join('');
+    var email = v.email || '';
+    var reply = email
+      ? '<div class="sub-actions"><a class="btn btn-primary" href="mailto:' + esc(email) + '?subject=' + encodeURIComponent('Your ' + m.title.replace(/s$/, '').toLowerCase() + ' to The Edge Construction Co.') + '">' + icon('reply', 'i-sm') + 'Reply by email</a></div>'
+      : '';
+    var t = s.triage;
+    var hay = (fmtDate(s.createdAt, true) + ' ' + fields.map(function (f) { return v[f.name]; }).join(' ') + ' ' + (t && t.reason || '')).toLowerCase();
+    return '<div class="sub' + (t && t.verdict === 'spam' && t.vote !== 'flag' ? ' is-spam' : '') + '" data-hay="' + esc(hay) + '">' +
+      '<button type="button" class="sub-row" aria-expanded="false">' +
+        '<span class="sub-date">' + esc(fmtDate(s.createdAt, true)) + '</span>' +
+        '<span class="sub-main"><div class="sub-who">' + (extraChip || '') + chipFor(t) + esc(whoOf(fields, v)) + '</div><div class="sub-sum">' + esc(t && t.reason ? t.reason : summaryOf(fields, v)) + '</div></span>' +
+        '<span class="chev">' + icon('chev', 'i-sm') + '</span>' +
+      '</button>' +
+      '<div class="sub-body">' + whyFor(t) + voteFor(t, formId, s.id) +
+        '<dl class="fields"><dt>Received</dt><dd>' + esc(fmtDate(s.createdAt, true)) + ' (Central)</dd>' + dl + '</dl>' + reply + '</div>' +
+    '</div>';
+  }
+  function bindRows() {
+    app.querySelectorAll('.sub-row').forEach(function (b) {
+      b.onclick = function () {
+        var card = b.parentNode;
+        var open = !card.classList.contains('open');
+        card.classList.toggle('open', open);
+        b.setAttribute('aria-expanded', String(open));
+      };
+    });
+  }
+
+  // ── Worth a look: flagged submissions across all forms
+  var flaggedItems = [];
+  function loadFlagged() {
+    loading('Loading flagged submissions…');
+    call({ action: 'flagged' }).then(renderFlagged).catch(failed);
+  }
+  function renderFlagged(data) {
+    flaggedItems = data.items;
+    var show = function (which) {
+      var list = flaggedItems.filter(function (it) {
+        var voted = it.submission.triage && it.submission.triage.vote;
+        return which === 'all' ? true : !voted;
+      });
+      var rows = list.map(function (it) {
+        var m = metaFor(it.form.name);
+        return subCard(it.submission, it.fields, m, it.form.id, '<span class="chip chip-form">' + esc(m.title.replace(/s$/, '')) + '</span>');
+      }).join('');
+      document.getElementById('subs').innerHTML = rows || '<div class="msg">' + (which === 'all' ? 'Nothing has been flagged yet.' : 'All caught up. Every flagged submission has been&nbsp;reviewed.') + '</div>';
+      bindRows();
+      bindVotes(function (id, vote, wrap) {
+        var it = flaggedItems.filter(function (x) { return x.submission.id === id; })[0];
+        if (it) applyVote([it.submission], id, vote, wrap, it.form.id);
+      });
+    };
+    var unreviewed = flaggedItems.filter(function (it) { return !(it.submission.triage && it.submission.triage.vote); }).length;
+    app.innerHTML =
+      '<div class="bar"><button type="button" class="btn btn-ghost" id="back">' + icon('back', 'i-sm') + 'All forms</button>' +
+      '<span class="note">Checked ' + esc(fmtDate(data.checkedAt, true)) + '</span></div>' +
+      '<div class="detail-head"><div><h2>Worth a Look</h2>' +
+        '<div class="meta">Flagged automatically from every form. Tap Yes or No on each one to teach it what to flag next&nbsp;time.</div></div></div>' +
+      '<div class="tabs"><button type="button" class="tab on" data-w="new">To review (' + unreviewed + ')</button><button type="button" class="tab" data-w="all">All flagged (' + flaggedItems.length + ')</button></div>' +
+      '<div class="subs" id="subs"></div>';
+    document.getElementById('back').onclick = function () { location.hash = ''; };
+    app.querySelectorAll('.tab').forEach(function (t) {
+      t.onclick = function () {
+        app.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === t); });
+        show(t.getAttribute('data-w'));
+      };
+    });
+    show('new');
+    window.scrollTo(0, 0);
+  }
+
   function renderDetail(data) {
     current = data;
     var m = metaFor(data.form.name);
     var fields = data.fields;
 
     var rows = data.submissions.map(function (s, i) {
-      var v = s.values;
-      var dl = fields.map(function (f) {
-        var val = v[f.name];
-        var dd;
-        if (s.files[f.name]) {
-          dd = '<a class="file-link" href="' + esc(s.files[f.name].url) + '" target="_blank" rel="noopener">' + icon('file', 'i-sm') + esc(s.files[f.name].filename) + '</a>';
-        } else if (!val) {
-          dd = '<span class="blank">—</span>';
-        } else if (f.name === 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-          dd = '<a href="mailto:' + esc(val) + '">' + esc(val) + '</a>';
-        } else {
-          dd = esc(val);
-        }
-        return '<dt>' + esc(f.title) + '</dt><dd>' + dd + '</dd>';
-      }).join('');
-      var email = v.email || '';
-      var reply = email
-        ? '<div class="sub-actions"><a class="btn btn-primary" href="mailto:' + esc(email) + '?subject=' + encodeURIComponent('Your ' + m.title.replace(/s$/, '').toLowerCase() + ' to The Edge Construction Co.') + '">' + icon('reply', 'i-sm') + 'Reply by email</a></div>'
-        : '';
-      var hay = (fmtDate(s.createdAt, true) + ' ' + fields.map(function (f) { return v[f.name]; }).join(' ')).toLowerCase();
-      return '<div class="sub" data-hay="' + esc(hay) + '">' +
-        '<button type="button" class="sub-row" aria-expanded="false">' +
-          '<span class="sub-date">' + esc(fmtDate(s.createdAt, true)) + '</span>' +
-          '<span class="sub-main"><div class="sub-who">' + esc(whoOf(fields, v)) + '</div><div class="sub-sum">' + esc(summaryOf(fields, v)) + '</div></span>' +
-          '<span class="chev">' + icon('chev', 'i-sm') + '</span>' +
-        '</button>' +
-        '<div class="sub-body"><dl class="fields"><dt>Received</dt><dd>' + esc(fmtDate(s.createdAt, true)) + ' (Central)</dd>' + dl + '</dl>' + reply + '</div>' +
-      '</div>';
+      return subCard(s, fields, m, data.form.id);
     }).join('');
-
     app.innerHTML =
       '<div class="bar"><button type="button" class="btn btn-ghost" id="back">' + icon('back', 'i-sm') + 'All forms</button>' +
       '<span class="note">Checked ' + esc(fmtDate(data.checkedAt, true)) + '</span></div>' +
@@ -387,14 +578,8 @@
 
     document.getElementById('back').onclick = function () { location.hash = ''; };
     document.getElementById('csv').onclick = function () { downloadCsv(current); };
-    app.querySelectorAll('.sub-row').forEach(function (b) {
-      b.onclick = function () {
-        var card = b.parentNode;
-        var open = !card.classList.contains('open');
-        card.classList.toggle('open', open);
-        b.setAttribute('aria-expanded', String(open));
-      };
-    });
+    bindRows();
+    bindVotes(function (id, vote, wrap) { applyVote(current.submissions, id, vote, wrap, current.form.id); });
     var filter = document.getElementById('filter');
     if (filter) filter.oninput = function () {
       var q = filter.value.trim().toLowerCase();
@@ -413,10 +598,12 @@
     return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   function downloadCsv(data) {
-    var head = ['Received (Central)'].concat(data.fields.map(function (f) { return f.title; }));
+    var head = ['Received (Central)'].concat(data.fields.map(function (f) { return f.title; }), ['Auto-check', 'Auto-check reason']);
     var lines = [head.map(csvCell).join(',')];
     data.submissions.forEach(function (s) {
-      var row = [fmtDate(s.createdAt, true)].concat(data.fields.map(function (f) { return s.values[f.name]; }));
+      var t = s.triage || {};
+      var label = t.vote === 'flag' || t.verdict === 'priority' ? 'Worth a look' : t.verdict === 'spam' ? 'Likely spam' : t.verdict ? 'Normal' : '';
+      var row = [fmtDate(s.createdAt, true)].concat(data.fields.map(function (f) { return s.values[f.name]; }), [label, t.reason || '']);
       lines.push(row.map(csvCell).join(','));
     });
     var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });

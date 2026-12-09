@@ -16,7 +16,10 @@
    To change who receives what, edit RECIPIENTS below.
    =========================================================================== */
 
-const FROM = 'The Edge Construction Website <forms@websiteformrequests.com>';
+import { connectLambda } from '@netlify/blobs';
+import { triageSubmission } from '../lib/triage.mjs';
+
+const FROM ='The Edge Construction Website <forms@websiteformrequests.com>';
 const SITE = 'theedgeconstructionco.com';
 
 const GARY = 'gary.ricke@orbisdesign.com';
@@ -201,6 +204,18 @@ export const handler = async (event) => {
       console.error(`${payload.form_name} #${payload.number}: FAILED for ${to}: ${err.message}`);
     }
     await sleep(600);
+  }
+
+  // Flag it for the "Worth a look" view on /forms. Best effort, after the
+  // emails are out, so a slow or failed check never delays a notification.
+  if (!name.startsWith(TEST_MARKER)) {
+    try {
+      connectLambda(event);
+      const t = await triageSubmission(payload);
+      if (t) console.log(`${payload.form_name} #${payload.number}: flagged ${t.verdict} (${t.reason})`);
+    } catch (err) {
+      console.error(`${payload.form_name} #${payload.number}: triage failed, /forms will retry: ${err.message}`);
+    }
   }
 
   return { statusCode: failures ? 500 : 200, body: failures ? 'Some sends failed' : 'OK' };
