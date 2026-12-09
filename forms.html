@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Form Submissions — The Edge Construction Co.</title>
+  <link rel="canonical" href="https://theedgeconstructionco.com/forms" />
+  <link rel="icon" href="/brand/Favicon-edge.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:#1164C2; --blue-dk:#0D52A8; --orange:#A8985C; --orange-dk:#8A7C44;
+      --ink:#f0f2f4; --dim:rgba(240,242,244,.55); --faint:rgba(240,242,244,.38);
+      --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.035);
+    }
+    body { font-family:'Inter',system-ui,sans-serif; background:linear-gradient(165deg,#0c1c33 0%,#08142a 55%,#050c1a 100%); color:var(--ink); min-height:100vh; padding:40px 20px 80px; }
+    .wrap { width:100%; max-width:960px; margin:0 auto; }
+    svg.i { width:24px; height:24px; flex:none; }
+    svg.i-sm { width:16px; height:16px; flex:none; }
+
+    .page-head { text-align:center; margin-bottom:30px; }
+    .page-head img { height:40px; margin:0 auto 16px; display:block; }
+    .eyebrow { font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--blue); margin-bottom:8px; }
+    .page-head h1 { font-size:28px; font-weight:800; color:#fff; }
+    .page-head .lede { font-size:13.5px; color:var(--dim); margin-top:8px; }
+
+    .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+    .bar .note { font-size:12px; color:var(--faint); }
+    .btn { display:inline-flex; align-items:center; gap:8px; border:0; border-radius:8px; padding:10px 15px; font:700 12.5px/1 'Inter',system-ui,sans-serif; letter-spacing:.03em; cursor:pointer; text-decoration:none; transition:background .15s, color .15s; }
+    .btn-primary { background:var(--orange); color:#fff; }
+    .btn-primary:hover { background:var(--orange-dk); }
+    .btn-ghost { background:transparent; color:var(--dim); border:1px solid var(--line); }
+    .btn-ghost:hover { color:#fff; border-color:rgba(255,255,255,.25); }
+    .btn:disabled { opacity:.45; cursor:default; }
+
+    /* ── Overview: form cards */
+    .forms { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+    .form-card { display:flex; flex-direction:column; gap:14px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; color:var(--ink); cursor:pointer; font:inherit; transition:border-color .15s, background .15s, transform .15s; }
+    .form-card:hover { border-color:rgba(17,100,194,.6); background:rgba(17,100,194,.08); transform:translateY(-1px); }
+    .form-card.empty { cursor:default; opacity:.55; }
+    .form-card.empty:hover { border-color:var(--line); background:var(--card); transform:none; }
+    .fc-top { display:flex; align-items:center; gap:12px; }
+    .fc-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(17,100,194,.16); color:#5aa6ee; }
+    .fc-title { font-size:16px; font-weight:700; color:#fff; }
+    .fc-where { font-size:12px; color:var(--faint); margin-top:2px; }
+    .fc-stats { display:flex; gap:24px; padding-top:14px; border-top:1px solid var(--line); }
+    .stat .n { font-size:26px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; line-height:1; }
+    .stat .d { font-size:14px; font-weight:600; color:#fff; line-height:1.3; }
+    .stat .l { font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); margin-top:6px; }
+    .fc-new { font-size:11px; font-weight:700; color:var(--orange); }
+
+    /* ── Detail: one form's submissions */
+    .detail-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+    .detail-head h2 { font-size:22px; font-weight:800; color:#fff; }
+    .detail-head .meta { font-size:13px; color:var(--dim); margin-top:4px; }
+    .tools { display:flex; gap:10px; flex-wrap:wrap; }
+    .search { flex:1; min-width:220px; position:relative; }
+    .search svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--faint); }
+    .search input { width:100%; padding:10px 12px 10px 38px; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:8px; color:#fff; font:14px 'Inter',system-ui,sans-serif; outline:none; }
+    .search input:focus { border-color:var(--blue); }
+
+    .subs { display:flex; flex-direction:column; gap:8px; }
+    .sub { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    .sub.open { border-color:rgba(17,100,194,.5); }
+    .sub-row { width:100%; display:grid; grid-template-columns:150px 1fr auto; align-items:center; gap:16px; padding:14px 16px; background:none; border:0; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+    .sub-row:hover { background:rgba(255,255,255,.03); }
+    .sub-date { font-size:12.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+    .sub-main { min-width:0; }
+    .sub-who { font-size:14.5px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .sub-sum { font-size:12.5px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+    .chev { color:var(--faint); transition:transform .2s; }
+    .sub.open .chev { transform:rotate(90deg); color:#fff; }
+    .sub-body { display:none; padding:4px 16px 18px; border-top:1px solid var(--line); }
+    .sub.open .sub-body { display:block; }
+    dl.fields { display:grid; grid-template-columns:200px 1fr; gap:10px 18px; padding-top:14px; }
+    dl.fields dt { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); padding-top:2px; }
+    dl.fields dd { font-size:14px; color:var(--ink); line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+    dl.fields dd a { color:#7cbcf5; }
+    dl.fields dd .blank { color:var(--faint); }
+    .file-link { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:7px; background:rgba(17,100,194,.18); color:#cfe5fb !important; text-decoration:none; font-size:13px; font-weight:600; }
+    .file-link:hover { background:rgba(17,100,194,.32); }
+    .sub-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+
+    .msg { text-align:center; color:var(--dim); padding:60px 20px; font-size:14px; }
+    .msg.err { color:#ff9a9a; }
+    .spinner { width:28px; height:28px; border:3px solid rgba(255,255,255,.12); border-top-color:var(--blue); border-radius:50%; margin:0 auto 14px; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    @media (max-width:640px) {
+      .sub-row { grid-template-columns:1fr auto; }
+      .sub-date { grid-column:1 / -1; order:-1; }
+      dl.fields { grid-template-columns:1fr; gap:4px; }
+      dl.fields dd { margin-bottom:10px; }
+    }
+
+    /* ── Password gate (checked on the server, not in this page) */
+    #pw-gate { position:fixed; inset:0; z-index:9999; background:linear-gradient(165deg,#0c1c33 0%,#08142a 55%,#050c1a 100%); display:flex; align-items:center; justify-content:center; }
+    #pw-gate::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(17,100,194,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(17,100,194,.06) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; }
+    #pw-gate[hidden] { display:none; }
+    #pw-box { position:relative; background:rgba(255,255,255,.04); border:1px solid rgba(17,100,194,.25); border-radius:16px; padding:48px 40px; text-align:center; width:min(400px,90vw); box-shadow:0 24px 80px rgba(0,0,0,.5); }
+    #pw-box img { height:52px; margin:0 auto 24px; display:block; }
+    #pw-box h2 { font-size:1.6rem; color:var(--blue); letter-spacing:.06em; margin:0 0 8px; text-transform:uppercase; }
+    #pw-box .sub2 { font-size:.85rem; color:var(--dim); margin:0 0 28px; }
+    #pw-input { width:100%; padding:12px 16px; background:rgba(0,0,0,.3); border:1px solid rgba(17,100,194,.3); border-radius:8px; color:#fff; font-size:.95rem; font-family:inherit; outline:none; }
+    #pw-input:focus { border-color:var(--blue); }
+    #pw-btn { margin-top:14px; width:100%; padding:12px; background:var(--blue); color:#fff; border:0; border-radius:8px; font:600 1rem 'Inter',system-ui,sans-serif; letter-spacing:.08em; cursor:pointer; }
+    #pw-btn:hover { background:var(--blue-dk); }
+    #pw-btn:disabled { opacity:.6; cursor:default; }
+    #pw-error { font-size:.8rem; color:#ff7a7a; margin:12px 0 0; min-height:1.2em; }
+    .pw-shake { animation:pwShake .35s; }
+    @keyframes pwShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  </style>
+</head>
+<body>
+
+<div id="pw-gate">
+  <form id="pw-box" autocomplete="off">
+    <img src="/brand/the-edge-logo-white.svg" alt="The Edge Construction Co." onerror="this.style.display='none'">
+    <h2>Form Submissions</h2>
+    <p class="sub2">This page is password protected.</p>
+    <input id="pw-input" type="password" placeholder="Enter password" autocomplete="current-password">
+    <button id="pw-btn" type="submit">Enter</button>
+    <p id="pw-error"></p>
+  </form>
+</div>
+
+<div class="wrap">
+  <header class="page-head">
+    <img src="/brand/the-edge-logo-white.svg" alt="The Edge Construction Co." onerror="this.style.display='none'">
+    <div class="eyebrow">Internal</div>
+    <h1>Form Submissions</h1>
+    <p class="lede">Everything people have sent through theedgeconstructionco.com, read live from the&nbsp;site.</p>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ENDPOINT = '/.netlify/functions/forms';
+  var PW_KEY = 'edge_forms_pw';
+  var TZ = 'America/Chicago';
+
+  // Plain-English names for each Netlify form, keyed by the form's name attribute
+  var META = {
+    'bid-request':     { title: 'Bid Requests',     where: 'Contact page — Request a Bid', icon: 'quote' },
+    'job-application': { title: 'Job Applications', where: 'Apply page',                   icon: 'brief' },
+    'contact-popup':   { title: 'Contact Messages', where: 'Contact pop-up',               icon: 'mail' }
+  };
+
+  var ICONS = {
+    brief:    '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    quote:    '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>',
+    mail:     '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+    bell:     '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    chat:     '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    form:     '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="12" y2="16"/>',
+    back:     '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+    refresh:  '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+    chev:     '<polyline points="9 18 15 12 9 6"/>',
+    search:   '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    file:     '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+    reply:    '<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>'
+  };
+  function icon(name, cls) {
+    return '<svg class="' + (cls || 'i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.form) + '</svg>';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function metaFor(name) {
+    return META[name] || { title: name.replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }), where: 'Website form', icon: 'form' };
+  }
+  function fmtDate(iso, withTime) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    var opts = { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric' };
+    if (withTime) { opts.hour = 'numeric'; opts.minute = '2-digit'; }
+    return d.toLocaleString('en-US', opts);
+  }
+  function ago(iso) {
+    if (!iso) return '';
+    var days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+    if (days <= 0) return 'today';
+    if (days === 1) return 'yesterday';
+    if (days < 60) return days + ' days ago';
+    return Math.round(days / 30) + ' months ago';
+  }
+
+  var app = document.getElementById('app');
+  var gate = document.getElementById('pw-gate');
+  var pwBox = document.getElementById('pw-box');
+  var pwInput = document.getElementById('pw-input');
+  var pwBtn = document.getElementById('pw-btn');
+  var pwErr = document.getElementById('pw-error');
+  var current = null; // last loaded form detail
+
+  function getPw() { try { return sessionStorage.getItem(PW_KEY) || ''; } catch (e) { return ''; } }
+  function setPw(v) { try { v ? sessionStorage.setItem(PW_KEY, v) : sessionStorage.removeItem(PW_KEY); } catch (e) {} }
+
+  // Every call carries the password; the server is the only thing that checks it
+  function call(payload) {
+    payload.password = getPw();
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.status === 401) { var e = new Error('auth'); e.auth = true; throw e; }
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Try again in a minute.');
+        return data;
+      });
+    });
+  }
+
+  function showGate(message) {
+    setPw('');
+    gate.hidden = false;
+    pwErr.textContent = message || '';
+    pwInput.value = '';
+    setTimeout(function () { pwInput.focus(); }, 30);
+  }
+  function loading(text) { app.innerHTML = '<div class="msg"><div class="spinner"></div>' + esc(text) + '</div>'; }
+  function failed(err) {
+    if (err.auth) return showGate('Incorrect password. Try again.');
+    app.innerHTML = '<div class="msg err">' + esc(err.message) + '</div>';
+  }
+
+  pwBox.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = pwInput.value.trim();
+    if (!v) return;
+    setPw(v);
+    pwBtn.disabled = true;
+    pwErr.textContent = '';
+    call({}).then(function (data) {
+      pwBtn.disabled = false;
+      gate.hidden = true;
+      route(data);
+    }).catch(function (err) {
+      pwBtn.disabled = false;
+      if (err.auth) {
+        setPw('');
+        pwErr.textContent = 'Incorrect password. Try again.';
+        pwBox.classList.remove('pw-shake'); void pwBox.offsetWidth; pwBox.classList.add('pw-shake');
+        pwInput.select();
+      } else {
+        pwErr.textContent = err.message;
+      }
+    });
+  });
+
+  // ── Routing: #<form-name> opens one form, empty hash shows the overview
+  function route(prefetchedOverview) {
+    var name = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (prefetchedOverview) prefetchedOverview.forms.forEach(function (f) { formIds[f.name] = f.id; });
+    if (name) return loadDetail(name);
+    if (prefetchedOverview) return renderOverview(prefetchedOverview);
+    loadOverview();
+  }
+  window.addEventListener('hashchange', function () { if (getPw()) route(); });
+
+  var formIds = {}; // name -> id, filled by the overview
+
+  function loadOverview() {
+    loading('Loading forms…');
+    call({}).then(renderOverview).catch(failed);
+  }
+
+  function renderOverview(data) {
+    var forms = data.forms.slice().sort(function (a, b) {
+      return String(b.lastAt || '').localeCompare(String(a.lastAt || ''));
+    });
+    forms.forEach(function (f) { formIds[f.name] = f.id; });
+    var total = forms.reduce(function (n, f) { return n + f.count; }, 0);
+
+    var cards = forms.map(function (f) {
+      var m = metaFor(f.name);
+      var fresh = f.lastAt && (Date.now() - new Date(f.lastAt).getTime()) < 7 * 86400000;
+      return '<button type="button" class="form-card' + (f.count ? '' : ' empty') + '" data-name="' + esc(f.name) + '"' + (f.count ? '' : ' disabled') + '>' +
+        '<div class="fc-top"><div class="fc-icon">' + icon(m.icon) + '</div>' +
+        '<div><div class="fc-title">' + esc(m.title) + '</div><div class="fc-where">' + esc(m.where) + '</div></div></div>' +
+        '<div class="fc-stats">' +
+          '<div class="stat"><div class="n">' + f.count + '</div><div class="l">Submissions</div></div>' +
+          '<div class="stat"><div class="d">' + (f.lastAt ? esc(fmtDate(f.lastAt)) : 'None yet') + '</div>' +
+            '<div class="l">Last received' + (fresh ? ' &middot; <span class="fc-new">' + esc(ago(f.lastAt)) + '</span>' : '') + '</div></div>' +
+        '</div></button>';
+    }).join('');
+
+    app.innerHTML =
+      '<div class="bar"><span class="note">' + forms.length + ' forms &middot; ' + total + ' submissions &middot; checked ' + esc(fmtDate(data.checkedAt, true)) + '</span>' +
+      '<button type="button" class="btn btn-ghost" id="refresh">' + icon('refresh', 'i-sm') + 'Refresh</button></div>' +
+      '<div class="forms">' + cards + '</div>';
+
+    document.getElementById('refresh').onclick = loadOverview;
+    app.querySelectorAll('.form-card:not(.empty)').forEach(function (b) {
+      b.onclick = function () { location.hash = encodeURIComponent(b.getAttribute('data-name')); };
+    });
+  }
+
+  function loadDetail(name) {
+    loading('Loading submissions…');
+    var go = function () {
+      var id = formIds[name];
+      if (!id) { app.innerHTML = '<div class="msg err">No form called “' + esc(name) + '”.</div>'; return; }
+      call({ formId: id }).then(renderDetail).catch(failed);
+    };
+    if (formIds[name]) go();
+    else call({}).then(function (d) { d.forms.forEach(function (f) { formIds[f.name] = f.id; }); go(); }).catch(failed);
+  }
+
+  // Pick the field that best names who sent it, and a short summary line
+  function whoOf(fields, v) {
+    var first = v['first-name'] || v.first_name || '', last = v['last-name'] || v.last_name || '';
+    var name = v.name || v['contact-name'] || (first + ' ' + last).trim();
+    if (v['company-name'] && v['company-name'] !== name) name = (name ? name + ', ' : '') + v['company-name'];
+    var email = v.email || '';
+    if (name && email) return name + ' · ' + email;
+    return name || email || (fields[0] ? v[fields[0].name] : '') || '(no name)';
+  }
+  function summaryOf(fields, v) {
+    var skip = { name: 1, first_name: 1, last_name: 1, 'first-name': 1, 'last-name': 1, 'contact-name': 1, 'company-name': 1, email: 1, phone: 1 };
+    var parts = [];
+    fields.forEach(function (f) {
+      if (skip[f.name] || !v[f.name] || /^https?:\/\//.test(v[f.name])) return;
+      parts.push(v[f.name]);
+    });
+    return parts.join(' · ').slice(0, 220);
+  }
+
+  function renderDetail(data) {
+    current = data;
+    var m = metaFor(data.form.name);
+    var fields = data.fields;
+
+    var rows = data.submissions.map(function (s, i) {
+      var v = s.values;
+      var dl = fields.map(function (f) {
+        var val = v[f.name];
+        var dd;
+        if (s.files[f.name]) {
+          dd = '<a class="file-link" href="' + esc(s.files[f.name].url) + '" target="_blank" rel="noopener">' + icon('file', 'i-sm') + esc(s.files[f.name].filename) + '</a>';
+        } else if (!val) {
+          dd = '<span class="blank">—</span>';
+        } else if (f.name === 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          dd = '<a href="mailto:' + esc(val) + '">' + esc(val) + '</a>';
+        } else {
+          dd = esc(val);
+        }
+        return '<dt>' + esc(f.title) + '</dt><dd>' + dd + '</dd>';
+      }).join('');
+      var email = v.email || '';
+      var reply = email
+        ? '<div class="sub-actions"><a class="btn btn-primary" href="mailto:' + esc(email) + '?subject=' + encodeURIComponent('Your ' + m.title.replace(/s$/, '').toLowerCase() + ' to The Edge Construction Co.') + '">' + icon('reply', 'i-sm') + 'Reply by email</a></div>'
+        : '';
+      var hay = (fmtDate(s.createdAt, true) + ' ' + fields.map(function (f) { return v[f.name]; }).join(' ')).toLowerCase();
+      return '<div class="sub" data-hay="' + esc(hay) + '">' +
+        '<button type="button" class="sub-row" aria-expanded="false">' +
+          '<span class="sub-date">' + esc(fmtDate(s.createdAt, true)) + '</span>' +
+          '<span class="sub-main"><div class="sub-who">' + esc(whoOf(fields, v)) + '</div><div class="sub-sum">' + esc(summaryOf(fields, v)) + '</div></span>' +
+          '<span class="chev">' + icon('chev', 'i-sm') + '</span>' +
+        '</button>' +
+        '<div class="sub-body"><dl class="fields"><dt>Received</dt><dd>' + esc(fmtDate(s.createdAt, true)) + ' (Central)</dd>' + dl + '</dl>' + reply + '</div>' +
+      '</div>';
+    }).join('');
+
+    app.innerHTML =
+      '<div class="bar"><button type="button" class="btn btn-ghost" id="back">' + icon('back', 'i-sm') + 'All forms</button>' +
+      '<span class="note">Checked ' + esc(fmtDate(data.checkedAt, true)) + '</span></div>' +
+      '<div class="detail-head"><div><h2>' + esc(m.title) + '</h2>' +
+        '<div class="meta">' + esc(m.where) + ' &middot; ' + data.submissions.length + ' submission' + (data.submissions.length === 1 ? '' : 's') + '</div></div>' +
+        '<div class="tools"><button type="button" class="btn btn-primary" id="csv"' + (data.submissions.length ? '' : ' disabled') + '>' + icon('download', 'i-sm') + 'Download CSV</button></div></div>' +
+      (data.submissions.length > 4
+        ? '<div class="bar"><label class="search">' + icon('search', 'i-sm') + '<input type="search" id="filter" placeholder="Search these submissions" aria-label="Search submissions"></label></div>'
+        : '') +
+      '<div class="subs" id="subs">' + (rows || '<div class="msg">No submissions yet.</div>') + '</div>';
+
+    document.getElementById('back').onclick = function () { location.hash = ''; };
+    document.getElementById('csv').onclick = function () { downloadCsv(current); };
+    app.querySelectorAll('.sub-row').forEach(function (b) {
+      b.onclick = function () {
+        var card = b.parentNode;
+        var open = !card.classList.contains('open');
+        card.classList.toggle('open', open);
+        b.setAttribute('aria-expanded', String(open));
+      };
+    });
+    var filter = document.getElementById('filter');
+    if (filter) filter.oninput = function () {
+      var q = filter.value.trim().toLowerCase();
+      app.querySelectorAll('.sub').forEach(function (el) {
+        el.style.display = !q || el.getAttribute('data-hay').indexOf(q) !== -1 ? '' : 'none';
+      });
+    };
+    window.scrollTo(0, 0);
+  }
+
+  // ── CSV: one row per submission, the form's own field order, Central time
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    // Submissions come from the public; stop a value like =HYPERLINK(...) running as a formula
+    if (/^[=+\-@\t\r]/.test(s) && !/^\+?[\d\s().-]+$/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function downloadCsv(data) {
+    var head = ['Received (Central)'].concat(data.fields.map(function (f) { return f.title; }));
+    var lines = [head.map(csvCell).join(',')];
+    data.submissions.forEach(function (s) {
+      var row = [fmtDate(s.createdAt, true)].concat(data.fields.map(function (f) { return s.values[f.name]; }));
+      lines.push(row.map(csvCell).join(','));
+    });
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var stamp = new Date().toLocaleDateString('en-CA', { timeZone: TZ });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'edge-' + data.form.name + '-' + stamp + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  // ── Start: reuse this session's password if there is one, else ask
+  if (getPw()) {
+    gate.hidden = true;
+    route();
+  } else {
+    showGate();
+  }
+})();
+</script>
+</body>
+</html>
