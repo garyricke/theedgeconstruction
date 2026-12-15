@@ -22,3 +22,6 @@
 # Old Squarespace gallery
 /gallery   /projects   301
 /gallery-clone-1710349385031   /projects   301
+
+# One story so far; point this at a stories index once there are more
+/stories   /stories/factory-in-the-field   302

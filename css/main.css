@@ -1005,6 +1005,40 @@
 }
 
 /* =============================================================
+   FEATURED STORY (home)
+   ============================================================= */
+
+.story-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.story-feature-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.story-feature .section-title em {
+  color: var(--color-gold-700);
+}
+
+.story-feature .btn {
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 860px) {
+  .story-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =============================================================
    AFFILIATIONS BAR
    ============================================================= */
 
