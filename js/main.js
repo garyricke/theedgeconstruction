@@ -74,6 +74,28 @@
   });
 
   /* -----------------------------------------------------------
+     HERO VIDEO — loads after the page so the hero photo paints first
+     ----------------------------------------------------------- */
+  const heroVideo = document.querySelector('.hero-video[data-src]');
+
+  if (heroVideo) {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!saveData && !reducedMotion) {
+      const startHeroVideo = () => {
+        heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-playing'), { once: true });
+        heroVideo.src = heroVideo.dataset.src;
+        // If autoplay is refused, the photo simply stays in place
+        heroVideo.play().catch(() => {});
+      };
+
+      if (document.readyState === 'complete') startHeroVideo();
+      else window.addEventListener('load', startHeroVideo, { once: true });
+    }
+  }
+
+  /* -----------------------------------------------------------
      SCROLL ANIMATIONS — Intersection Observer
      ----------------------------------------------------------- */
   const fadeEls = document.querySelectorAll('.fade-up');

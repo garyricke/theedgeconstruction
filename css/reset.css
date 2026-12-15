@@ -36,9 +36,15 @@ h1, h2, h3, h4, h5, h6 {
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tight);
   color: var(--text-primary);
+  text-wrap: balance;
+}
+
+li {
+  text-wrap: pretty;
 }
 
 p {
+  text-wrap: pretty;
   line-height: var(--lh-relaxed);
   color: var(--text-secondary);
 }

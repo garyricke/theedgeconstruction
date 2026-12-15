@@ -47,7 +47,7 @@
     "url": "https://www.theedgeconstructionco.com",
     "logo": "https://www.theedgeconstructionco.com/brand/the-edge-logo-gold.png",
     "image": "https://www.theedgeconstructionco.com/images/og-image.jpg",
-    "description": "Premier commercial construction contractor specializing in metal stud framing, wood framing, commercial millwork, drywall solutions, and acoustic installations in the greater Chicago area.",
+    "description": "Premier commercial construction contractor specializing in metal stud framing, wood framing, commercial millwork, drywall solutions, acoustic installations, and door and hardware installation in the greater Chicago area.",
     "telephone": "+1-224-208-1062",
     "email": "Info@TheEdgeConstructionCo.com",
     "address": {
@@ -60,20 +60,24 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "41.9870",
-      "longitude": "-88.1856"
+      "latitude": "41.98503",
+      "longitude": "-88.23189"
     },
-    "areaServed": {
-      "@type": "State",
-      "name": "Illinois",
-      "description": "Greater Chicago metropolitan area"
-    },
+    "areaServed": [
+      { "@type": "City", "name": "Chicago", "containedInPlace": { "@type": "State", "name": "Illinois" } },
+      { "@type": "AdministrativeArea", "name": "Cook County, Illinois" },
+      { "@type": "AdministrativeArea", "name": "DuPage County, Illinois" },
+      { "@type": "AdministrativeArea", "name": "Kane County, Illinois" },
+      { "@type": "AdministrativeArea", "name": "Lake County, Illinois" },
+      { "@type": "AdministrativeArea", "name": "Will County, Illinois" }
+    ],
     "serviceType": [
       "Metal Framing",
       "Wood Framing",
       "Commercial Millwork",
       "Drywall Installation",
       "Acoustic Ceiling Installation",
+      "Door and Hardware Installation",
       "Commercial Carpentry"
     ],
     "foundingDate": "1996",
@@ -91,7 +95,14 @@
       "opens": "07:00",
       "closes": "17:00"
     },
-    "sameAs": []
+    "hasMap": "https://www.google.com/maps?cid=2134628801256016570",
+    "sameAs": [
+      "https://www.linkedin.com/company/the-edge-construction/",
+      "https://www.facebook.com/profile.php?id=100063593559021",
+      "https://www.google.com/maps?cid=2134628801256016570",
+      "https://www.guildquality.com/pro/the-edge-construction-co-inc",
+      "https://network.procore.com/p/the-edge-construction-co-inc-bartlett"
+    ]
   }
   </script>
 
@@ -105,7 +116,7 @@
         "name": "What commercial construction services does The Edge Construction Co. offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Edge Construction Co. offers five commercial carpentry services: metal stud framing, wood framing, commercial millwork, drywall solutions, and acoustic ceiling installations. We serve general contractors and building owners across the greater Chicago metropolitan area."
+          "text": "The Edge Construction Co. offers six commercial carpentry services: metal stud framing, wood framing, commercial millwork, drywall solutions, acoustic ceiling installations, and door and hardware installation. We serve general contractors and building owners across the greater Chicago metropolitan area."
         }
       },
       {
@@ -113,7 +124,7 @@
         "name": "Where is The Edge Construction Co. located?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Edge Construction Co. is headquartered at 1540 Hecht Drive, Suite G, Bartlett, IL 60103. We serve project sites across the greater Chicago metropolitan area including the City of Chicago, the North Shore, and suburbs throughout Cook, DuPage, and Kane counties."
+          "text": "The Edge Construction Co. is headquartered at 1540 Hecht Drive, Suite G, Bartlett, IL 60103. We serve project sites across the greater Chicago metropolitan area including the City of Chicago, the North Shore, and suburbs throughout Cook, DuPage, Kane, Lake, and Will counties."
         }
       },
       {
@@ -202,27 +213,26 @@
        ============================================================ -->
   <section class="hero" aria-label="Hero">
 
-    <div class="hero-bg" aria-hidden="true">
-      <video
-        src="https://player.vimeo.com/progressive_redirect/playback/486417987/rendition/720p/file.mp4%20%28720p%29.mp4?loc=external&log_user=0&signature=3a6cf7f4a906afa77adbc89029123265b309572a72016a99e267439aee5c597f"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="auto"
-        poster="images/video-thumbs/486417987.jpg"
-      ></video>
+    <!-- The photo paints first; main.js adds the video over it once the page has loaded -->
+    <div class="hero-bg">
+      <img
+        src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1280/v1797355558/edge2026/home-hero-poster"
+        srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_640/v1797355558/edge2026/home-hero-poster 640w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_960/v1797355558/edge2026/home-hero-poster 960w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_1280/v1797355558/edge2026/home-hero-poster 1280w"
+        sizes="max(100vw, 178vh)"
+        alt="Crew member in a hard hat and safety vest walking a commercial job site lined with timber pergolas"
+        width="1280" height="720" fetchpriority="high" decoding="async">
+      <video class="hero-video" data-src="https://player.vimeo.com/progressive_redirect/playback/486417987/rendition/720p/file.mp4%20%28720p%29.mp4?loc=external&log_user=0&signature=3a6cf7f4a906afa77adbc89029123265b309572a72016a99e267439aee5c597f" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
 
     <div class="container">
       <div class="hero-content">
-        <p class="hero-eyebrow">Chicago's Commercial Carpentry Experts</p>
-        <h1 class="hero-headline">
+        <h1 class="hero-eyebrow">Commercial Carpentry &amp; Drywall Contractor in&nbsp;Chicagoland</h1>
+        <p class="hero-headline">
           Built On<br>
           <em>Precision.</em><br>
           Delivered<br>On Time.
-        </h1>
+        </p>
         <p class="hero-sub">
           Safe, technology-driven commercial construction serving greater Chicago for over 30 years. From bid to final nail — we own every phase.
         </p>
@@ -593,7 +603,7 @@
             data-src="https://res.cloudinary.com/dsbllwpbh/video/upload/q_auto/v1791926079/edge2026/dr-horton-the-edge-9x16.mp4"
             data-title="Gutted &amp; Rebuilt: D.R. Horton's Office"
             aria-label="Play: Gutted and Rebuilt, D.R. Horton's Office">
-            <img class="vr-thumb" src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_540/v1791927726/edge2026/video-thumb-dr-horton.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_540/v1791927726/edge2026/video-thumb-dr-horton.jpg" alt="Video still: Gutted &amp; Rebuilt: D.R. Horton's Office, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -609,7 +619,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/1123600132/rendition/1080p/file.mp4?loc=external&log_user=0&signature=f6070e8236eeb81890ebab6927e72f6c83d0a70948bfa05a4b7ccad5833cb010"
             data-title="Continuous Flow Drywall Finishing"
             aria-label="Play: Continuous Flow Drywall Finishing">
-            <img class="vr-thumb" src="images/video-thumbs/1123600132.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/1123600132.jpg" alt="Video still: Continuous Flow Drywall Finishing, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -625,7 +635,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/1096912083/rendition/1080p/file.mp4?loc=external&log_user=0&signature=b97b4bde1bee312962ddf4b5f25fd0edaefdff687d6858d33c2464148ddcea3a"
             data-title="A Factory In The Field"
             aria-label="Play: A Factory In The Field">
-            <img class="vr-thumb" src="images/video-thumbs/1096912083.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/1096912083.jpg" alt="Video still: A Factory In The Field, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -641,7 +651,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/1076019418/rendition/1080p/file.mp4?loc=external&log_user=0&signature=39816932ee199137f7025d021aa4249203c63401a2ee05d04fd99d2b6f5dd37e"
             data-title="Restoring This 1907 School with Century Old Craftsmanship"
             aria-label="Play: Restoring This 1907 School with Century Old Craftsmanship">
-            <img class="vr-thumb" src="images/video-thumbs/1076019418.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/1076019418.jpg" alt="Video still: Restoring This 1907 School with Century Old Craftsmanship, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -657,7 +667,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/1062762520/rendition/1080p/file.mp4?loc=external&log_user=0&signature=b25dd35b123c7e92791cbd8530b64b89f93340e0c0bbbaf7476ff73c6888a539"
             data-title="Our Auto Dealership Expertise at McGrath Nissan"
             aria-label="Play: Our Auto Dealership Expertise at McGrath Nissan">
-            <img class="vr-thumb" src="images/video-thumbs/1062762520.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/1062762520.jpg" alt="Video still: Our Auto Dealership Expertise at McGrath Nissan, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -673,7 +683,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/984387439/rendition/1080p/file.mp4?loc=external&log_user=0&signature=64616097d944dcff40170c5a89439ae2f83b503bd146b87eb167ef19520453e8"
             data-title="A Rooftop Deck for Midwest Coast Brewing"
             aria-label="Play: A Rooftop Deck for Midwest Coast Brewing">
-            <img class="vr-thumb" src="images/video-thumbs/984387439.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/984387439.jpg" alt="Video still: A Rooftop Deck for Midwest Coast Brewing, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -689,7 +699,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/953104767/rendition/1080p/file.mp4?loc=external&log_user=0&signature=0f3f1d59b25909ddf3b1ef7b7fc86521fad79884f79371df062100dfa9ee1730"
             data-title="Revolutionizing Carpentry: The No Coat Machine"
             aria-label="Play: Revolutionizing Carpentry: The No Coat Machine">
-            <img class="vr-thumb" src="images/video-thumbs/953104767.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/953104767.jpg" alt="Video still: Revolutionizing Carpentry: The No Coat Machine, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -705,7 +715,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/914587971/rendition/1080p/file.mp4?loc=external&log_user=0&signature=9b99fac6d3eaecc9667a00fd22121d3372905642776825945656c871abbace05"
             data-title="The Varsity Theater Project in Evanston"
             aria-label="Play: The Varsity Theater Project in Evanston">
-            <img class="vr-thumb" src="images/video-thumbs/914587971.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/914587971.jpg" alt="Video still: The Varsity Theater Project in Evanston, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -721,7 +731,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/917930756/rendition/1080p/file.mp4?loc=external&log_user=0&signature=3600be1f23d64239d46f4adafdc152a261a62fd2fe3d8977feaea6d73d825e3c"
             data-title="Building the Biggest Cadillac Showroom in the Country"
             aria-label="Play: Building the Biggest Cadillac Showroom in the Country">
-            <img class="vr-thumb" src="images/video-thumbs/917930756.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/917930756.jpg" alt="Video still: Building the Biggest Cadillac Showroom in the Country, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -737,7 +747,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/510197563/rendition/720p/file.mp4?loc=external&log_user=0&signature=a6dad0dbc393fc611376f701a6a0984cdc5b1ff92fa8645232d5c59d8f6cfd2a"
             data-title="Brooklyn Boulders with Tom Leary"
             aria-label="Play: Brooklyn Boulders with Tom Leary">
-            <img class="vr-thumb" src="images/video-thumbs/510197563.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/510197563.jpg" alt="Video still: Brooklyn Boulders with Tom Leary, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -753,7 +763,7 @@
             data-src="https://player.vimeo.com/progressive_redirect/playback/497010640/rendition/720p/file.mp4?loc=external&log_user=0&signature=bda76d122c06a10c8dc46abfc88fe10cdc8821add976aecc3abd9ba24fa1b727"
             data-title="Lifetime Fitness with Charlie Thompson"
             aria-label="Play: Lifetime Fitness with Charlie Thompson">
-            <img class="vr-thumb" src="images/video-thumbs/497010640.jpg" alt="" loading="lazy" aria-hidden="true">
+            <img class="vr-thumb" src="images/video-thumbs/497010640.jpg" alt="Video still: Lifetime Fitness with Charlie Thompson, The Edge Construction Co." loading="lazy" aria-hidden="true">
             <video class="vr-video" muted loop playsinline preload="none"></video>
             <div class="vr-card-overlay">
               <div class="vr-play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
@@ -961,6 +971,8 @@
         <div class="footer-brand">
           <img src="brand/the-edge-logo-gold.png" alt="The Edge Construction Co." width="180" height="44">
           <p>Safe, on-time, technology-driven commercial carpentry serving the greater Chicago area since 1996. Partners from beginning to end.</p>
+          <a class="footer-social" href="https://www.linkedin.com/company/the-edge-construction/" target="_blank" rel="noopener" aria-label="The Edge Construction Co. on LinkedIn (opens in a new tab)"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a class="footer-social" href="https://www.facebook.com/profile.php?id=100063593559021" target="_blank" rel="noopener" aria-label="The Edge Construction Co. on Facebook (opens in a new tab)"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.22 0H1.77C.79 0 0 .79 0 1.77v20.46C0 23.21.79 24 1.77 24h11.01v-9.29H9.66v-3.62h3.12V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.72-1.79 1.76v2.33h3.59l-.47 3.62h-3.12V24h5.7c.98 0 1.77-.79 1.77-1.77V1.77C24 .79 23.2 0 22.22 0z"/></svg></a>
         </div>
 
         <!-- Services col -->

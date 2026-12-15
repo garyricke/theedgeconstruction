@@ -223,6 +223,18 @@
   object-position: center;
 }
 
+/* Sits over the photo; main.js fades it in once it is actually playing */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero-video.is-playing {
+  opacity: 1;
+}
+
 /* Layered gradient overlay — dark at bottom for text legibility */
 .hero-overlay {
   position: absolute;
@@ -1059,6 +1071,22 @@
   max-width: 300px;
 }
 
+.footer-social {
+  display: inline-flex;
+  margin-top: var(--space-5);
+  color: var(--color-gold);
+  transition: color var(--transition-base);
+}
+
+.footer-social + .footer-social {
+  margin-left: var(--space-4);
+}
+
+.footer-social:hover,
+.footer-social:focus-visible {
+  color: var(--color-white);
+}
+
 .footer-col-title {
   font-family: var(--font-display);
   font-size: var(--fs-xs);
@@ -1500,6 +1528,9 @@
   gap: var(--space-4);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  /* Match the side padding so the first card is already "snapped" on load. Without this the
+     track scrolls itself at startup, which ends Chrome's LCP measurement (PageSpeed NO_LCP). */
+  scroll-padding-inline: var(--section-px);
   scroll-behavior: smooth;
   scrollbar-width: none;
   padding: var(--space-2) var(--section-px) var(--space-8);

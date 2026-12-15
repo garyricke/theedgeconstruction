@@ -1,3 +1,6 @@
 # Netlify redirects
 # Short video links for email signatures: open the video over the "Watch Us Work" section
 /watch/dr-horton   /?video=dr-horton   302
+
+# Renamed to the standard file name; keep the old address working
+/llm.txt   /llms.txt   301
