@@ -34,6 +34,7 @@
   <nav class="adm-links">
     <a href="/forms"><span class="adm-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="adm-txt"><b>Form Submissions</b><small>Every message sent from the&nbsp;site</small></span></a>
     <a href="/seo-report"><span class="adm-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="adm-txt"><b>Website Report</b><small>What's done and what's&nbsp;next</small></span></a>
+    <a href="/hours"><span class="adm-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="adm-txt"><b>Hours</b><small>Time used and&nbsp;left</small></span></a>
     <a href="/get-reviews"><span class="adm-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class="adm-txt"><b>How to Get Reviews</b><small>Scripts for project&nbsp;managers</small></span></a>
     <a href="/video-review"><span class="adm-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="adm-txt"><b>D.R. Horton Video</b><small>Video, LinkedIn post and email&nbsp;signature</small></span></a>
     <a href="/linkedin-articles"><span class="adm-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-1.5-8 0v13c3-1.5 6-1.5 8 0M12 6c2-1.5 5-1.5 8 0v13c-3-1.5-6-1.5-8 0M12 6v13"/></svg></span><span class="adm-txt"><b>LinkedIn Articles</b><small>Three articles ready to&nbsp;post</small></span></a>
@@ -51,7 +52,7 @@
 `;
 
   // Same keys as js/password-gate.js and the Brand Guide / AI Search Plan gates, so one
-  // unlock covers all of them. /forms and /seo-report keep their own server-checked passwords.
+  // unlock covers all of them. /forms, /seo-report and /hours keep server-checked passwords.
   var KEY='edge_auth', PASS='edgerules';
 
   document.body.insertAdjacentHTML('beforeend', MARKUP);

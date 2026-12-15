@@ -1,12 +1,14 @@
-/* Password-checked report page (/seo-report). The password is checked here, on the
-   server, like /forms. The report text is NOT in this public repo: it lives in Netlify
-   Blobs (store "edge-private", key "seo-report.html"). To update it:
-     netlify blobs:set edge-private seo-report.html --input <source file> --force
+/* Password-checked pages for the client: /seo-report and /hours, one shared password.
+   The password is checked here, on the server, like /forms. The text is NOT in this public
+   repo: it lives in Netlify Blobs (store "edge-private", keys in PAGES). To update one:
+     netlify blobs:set edge-private <key> --input <source file> --force
    Env var: SEO_REPORT_PASSWORD (redeploy after changing it).
-   POST { password } -> the report as an HTML fragment. */
+   POST { password, page } -> that page as an HTML fragment. */
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
+
+const PAGES = new Map([['report', 'seo-report.html'], ['hours', 'hours.html']]);
 
 const hash = (s) => createHash('sha256').update(s).digest();
 const reply = (status, body, type = 'text/plain') =>
@@ -16,21 +18,24 @@ export default async (req) => {
   const expected = process.env.SEO_REPORT_PASSWORD?.trim();
   if (!expected) return reply(500, 'Not set up: SEO_REPORT_PASSWORD is missing.');
 
-  let password;
-  try { ({ password } = await req.json()); }
+  let password, page;
+  try { ({ password, page = 'report' } = await req.json()); }
   catch { return reply(400, 'Invalid request.'); }
 
   if (typeof password !== 'string' || !timingSafeEqual(hash(password.trim()), hash(expected))) {
     return reply(401, 'Incorrect password.');
   }
 
+  const key = PAGES.get(page);
+  if (!key) return reply(404, 'No such page.');
+
   try {
-    const html = await getStore('edge-private').get('seo-report.html');
-    if (!html) throw new Error('report not found in Blobs');
+    const html = await getStore('edge-private').get(key);
+    if (!html) throw new Error(`${key} not found in Blobs`);
     return reply(200, html, 'text/html');
   } catch (err) {
     console.error(err.message);
-    return reply(502, 'Could not load the report.');
+    return reply(502, 'Could not load the page.');
   }
 };
 
