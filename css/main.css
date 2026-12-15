@@ -1024,6 +1024,10 @@
   border-radius: var(--radius-md);
 }
 
+.story-feature .eyebrow {
+  color: var(--color-gold-700);
+}
+
 .story-feature .section-title em {
   color: var(--color-gold-700);
 }
