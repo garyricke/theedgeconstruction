@@ -25,3 +25,8 @@
 
 # One story so far; point this at a stories index once there are more
 /stories   /stories/factory-in-the-field   302
+
+# Short link to say out loud: opens Google's review box for The Edge
+/review    https://search.google.com/local/writereview?placeid=ChIJ0S7ZwUwBD4gRusouwpW5nx0   302
+/reviews   https://search.google.com/local/writereview?placeid=ChIJ0S7ZwUwBD4gRusouwpW5nx0   302
+/Review    https://search.google.com/local/writereview?placeid=ChIJ0S7ZwUwBD4gRusouwpW5nx0   302
