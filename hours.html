@@ -84,7 +84,7 @@
 <body>
   <div class="bar"><div><img src="/brand/the-edge-logo-white.svg" alt="The Edge Construction Co."></div></div>
   <main id="main">
-    <form id="gate">
+    <form id="gate" data-page="hours">
       <h1>Your hours</h1>
       <p>Enter the password Gary sent&nbsp;you.</p>
       <label for="pw">Password</label>
@@ -94,24 +94,7 @@
     </form>
     <noscript><p>This page needs JavaScript to unlock this&nbsp;page.</p></noscript>
   </main>
-  <script>
-    (function () {
-      var gate = document.getElementById('gate'), pw = document.getElementById('pw'), msg = document.getElementById('msg'), btn = gate.querySelector('button');
-      var fail = function (text) { msg.textContent = text; btn.disabled = false; btn.textContent = 'Open the page'; pw.select(); };
-      gate.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        msg.textContent = ''; btn.disabled = true; btn.textContent = 'Opening…';
-        try {
-          var res = await fetch('/api/seo-report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw.value, page: 'hours' }) });
-          if (res.ok) { document.getElementById('main').innerHTML = await res.text(); scrollTo(0, 0); return; }
-          if (res.status === 401) fail('That password did not work. Please try again.');
-          else if (res.status === 429) fail('Too many tries. Please wait a minute, then try again.');
-          else fail('This page could not be opened right now. Please let Gary know.');
-        } catch (err) {
-          fail('No connection. Please check your internet and try again.');
-        }
-      });
-    })();
-  </script>
+  <script src="/js/admin-auth.js"></script>
+  <script src="/js/private-page.js"></script>
 </body>
 </html>

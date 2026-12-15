@@ -3,6 +3,9 @@
   var TOKEN = 'granted';
   var PWD = 'edgerules';
 
+  // The admin sign-in (js/admin-auth.js) opens these pages too
+  function grant() { sessionStorage.setItem(KEY, TOKEN); sessionStorage.setItem('bg-auth', '1'); }
+  if (edgeAdmin.signedIn()) grant();
   if (sessionStorage.getItem(KEY) === TOKEN) return;
 
   // Block scroll on body while gate is visible
@@ -50,20 +53,25 @@
     }
   }
 
+  function open() {
+    grant();
+    document.documentElement.style.overflow = '';
+    gate.remove();
+    style.remove();
+    // Brand Guide and AI Search Plan have a second gate of their own underneath
+    var inner = document.getElementById('bg-gate');
+    if (inner) { inner.remove(); document.body.style.overflow = ''; }
+  }
+
   function check() {
-    var val = document.getElementById('edge-gate-input').value;
-    if (val === PWD) {
-      sessionStorage.setItem(KEY, TOKEN);
-      document.documentElement.style.overflow = '';
-      gate.remove();
-      style.remove();
-    } else {
-      var err = document.getElementById('edge-gate-error');
-      err.textContent = 'Incorrect password. Please try again.';
-      var input = document.getElementById('edge-gate-input');
+    var input = document.getElementById('edge-gate-input');
+    if (input.value === PWD) return open();
+    edgeAdmin.signIn(input.value).then(function (problem) {
+      if (!problem) return open();
+      document.getElementById('edge-gate-error').textContent = problem;
       input.value = '';
       input.focus();
-    }
+    });
   }
 
   if (document.readyState === 'loading') {

@@ -1,5 +1,6 @@
 /* Internal links: discreet "A" badge, password, slide-in panel. Styles: css/main.css (#adm).
-   Add a page: one more <a> in .adm-links. Most used or recent go above "More". This only hides links from visitors; it is not security. */
+   Add a page: one more <a> in .adm-links. Most used or recent go above "More".
+   One sign-in (js/admin-auth.js) opens the panel and every page in it. */
 (function(){
   var MARKUP = `
 <div id="adm">
@@ -52,10 +53,6 @@
 </aside>
 `;
 
-  // Same keys as js/password-gate.js and the Brand Guide / AI Search Plan gates, so one
-  // unlock covers all of them. /forms, /seo-report and /hours keep server-checked passwords.
-  var KEY='edge_auth', PASS='edgerules';
-
   document.body.insertAdjacentHTML('beforeend', MARKUP);
 
   var btn=document.getElementById('adm-btn');
@@ -70,22 +67,26 @@
       panelClose=document.getElementById('adm-panel-close'),
       signOut=document.getElementById('adm-lock-out');
 
-  function authed(){ try{return sessionStorage.getItem(KEY)==='granted';}catch(e){return false;} }
   function openPanel(){ scrim.hidden=false; panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; setTimeout(function(){panelClose.focus();},60); }
   function closePanel(){ panel.classList.remove('open'); scrim.hidden=true; panel.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; btn.focus(); }
   function openLock(){ lock.hidden=false; lockErr.textContent=''; lockInput.value=''; setTimeout(function(){lockInput.focus();},30); }
   function closeLock(){ lock.hidden=true; btn.focus(); }
   function tryPass(){
-    if(lockInput.value===PASS){ try{sessionStorage.setItem(KEY,'granted'); sessionStorage.setItem('bg-auth','1');}catch(e){} closeLock(); openPanel(); }
-    else{ lockErr.textContent='Incorrect password. Try again.'; lockBox.classList.remove('adm-shake'); void lockBox.offsetWidth; lockBox.classList.add('adm-shake'); lockInput.select(); }
+    if(!lockInput.value || lockBtn.disabled) return;
+    lockErr.textContent=''; lockBtn.disabled=true;
+    edgeAdmin.signIn(lockInput.value).then(function(problem){
+      lockBtn.disabled=false;
+      if(!problem){ closeLock(); openPanel(); return; }
+      lockErr.textContent=problem; lockBox.classList.remove('adm-shake'); void lockBox.offsetWidth; lockBox.classList.add('adm-shake'); lockInput.select();
+    });
   }
 
-  btn.addEventListener('click',function(e){ e.stopPropagation(); if(authed()) openPanel(); else openLock(); });
+  btn.addEventListener('click',function(e){ e.stopPropagation(); if(edgeAdmin.signedIn()) openPanel(); else openLock(); });
   lockBtn.addEventListener('click',tryPass);
   lockInput.addEventListener('keydown',function(e){if(e.key==='Enter')tryPass();});
   panelClose.addEventListener('click',closePanel);
   scrim.addEventListener('click',closePanel);
-  signOut.addEventListener('click',function(){ try{sessionStorage.removeItem(KEY); sessionStorage.removeItem('bg-auth');}catch(e){} closePanel(); });
+  signOut.addEventListener('click',function(){ edgeAdmin.signOut(); closePanel(); });
   lock.addEventListener('click',function(e){ if(e.target===lock) closeLock(); });
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(!lock.hidden) closeLock(); else if(panel.classList.contains('open')) closePanel(); });
 })();

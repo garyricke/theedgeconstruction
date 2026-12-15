@@ -10,6 +10,8 @@
    browser and sits in public JS, which is fine for drafts but not for
    personal data.)
 
+   The one admin sign-in (netlify/lib/admin-auth.mjs) opens this page too.
+
    Required env vars (Netlify -> Site configuration -> Environment variables):
      FORMS_PASSWORD    - password staff type to view submissions
      NETLIFY_API_TOKEN - personal access token that can read this site's forms
@@ -33,6 +35,7 @@
                                                 files:  { name: { url, filename } } }] }
    =========================================================================== */
 
+import { signedIn } from '../lib/admin-auth.mjs';
 import { triageEnabled, triageSubmission, loadAll, saveVote, clearVote } from '../lib/triage.mjs';
 
 const SITE_ID = '07fd9d68-8aca-4b0e-8130-632177bf056e'; // theedgeconstruction
@@ -136,7 +139,8 @@ export default async (req) => {
   try { body = await req.json(); }
   catch { return json(400, { error: 'Invalid request.' }); }
 
-  if (!pwMatches(body.password, expected)) {
+  // The admin sign-in opens this page; FORMS_PASSWORD still works for anyone who has only that
+  if (!signedIn(req) && !pwMatches(body.password, expected)) {
     return json(401, { error: 'Incorrect password.' });
   }
 

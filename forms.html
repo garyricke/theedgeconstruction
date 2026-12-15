@@ -169,6 +169,7 @@
   <main id="app"></main>
 </div>
 
+<script src="/js/admin-auth.js"></script>
 <script>
 (function () {
   'use strict';
@@ -266,7 +267,7 @@
   }
   function loading(text) { app.innerHTML = '<div class="msg"><div class="spinner"></div>' + esc(text) + '</div>'; }
   function failed(err) {
-    if (err.auth) return showGate('Incorrect password. Try again.');
+    if (err.auth) { edgeAdmin.forget(); return showGate('Please enter the password again.'); }
     app.innerHTML = '<div class="msg err">' + esc(err.message) + '</div>';
   }
 
@@ -277,7 +278,11 @@
     setPw(v);
     pwBtn.disabled = true;
     pwErr.textContent = '';
-    call({}).then(function (data) {
+    // The admin password signs you in everywhere; otherwise try it as the forms-only password
+    edgeAdmin.signIn(v).then(function (problem) {
+      if (!problem) setPw('');
+      return call({});
+    }).then(function (data) {
       pwBtn.disabled = false;
       gate.hidden = true;
       route(data);
@@ -303,7 +308,7 @@
     if (prefetchedOverview) return renderOverview(prefetchedOverview);
     loadOverview();
   }
-  window.addEventListener('hashchange', function () { if (getPw()) route(); });
+  window.addEventListener('hashchange', function () { if (gate.hidden) route(); });
 
   var formIds = {}; // name -> id, filled by the overview
   var WAL = 'worth-a-look';
@@ -451,7 +456,7 @@
           .then(function () { after(b.getAttribute('data-id'), b.getAttribute('data-vote'), wrap); })
           .catch(function (err) {
             wrap.querySelectorAll('button').forEach(function (x) { x.disabled = false; });
-            if (err.auth) return showGate('Incorrect password. Try again.');
+            if (err.auth) { edgeAdmin.forget(); return showGate('Please enter the password again.'); }
             var msg = wrap.querySelector('.vote-err') || wrap.appendChild(document.createElement('span'));
             msg.className = 'vote-err'; msg.style.cssText = 'font-size:12.5px;color:#ff9a9a';
             msg.textContent = "Couldn't save that. Try again.";
@@ -616,8 +621,8 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
-  // ── Start: reuse this session's password if there is one, else ask
-  if (getPw()) {
+  // ── Start: open straight away when signed in, else ask
+  if (edgeAdmin.signedIn() || getPw()) {
     gate.hidden = true;
     route();
   } else {
