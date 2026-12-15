@@ -4,3 +4,21 @@
 
 # Renamed to the standard file name; keep the old address working
 /llm.txt   /llms.txt   301
+
+# Old Squarespace blog posts were videos: open the same video on the home page
+/commercial-construction-blog/continuous-flow-drywall-finishing   /?video=continuous-flow   301
+/commercial-construction-blog/di9xcffcmghwf21yfkyglxgb1g8yyy   /?video=factory-in-the-field   301
+/commercial-construction-blog/d9gyvybcrt70ywg23sswsa43j63jya   /?video=1907-school   301
+/commercial-construction-blog/our-auto-dealership-expertise-at-mcgrath-nissan   /?video=mcgrath-nissan   301
+/commercial-construction-blog/a-new-upper-deck-for-midwest-coast-brewing   /?video=midwest-coast-brewing   301
+/commercial-construction-blog/no-coat-corner-bead   /?video=no-coat   301
+/commercial-construction-blog/varsity-theater-project   /?video=varsity-theater   301
+/commercial-construction-blog/constructing-largest-cadillac-showroom   /?video=cadillac-showroom   301
+/commercial-construction-blog/brookland-bolders   /?video=brooklyn-boulders   301
+/commercial-construction-blog/constructing-lifetime-fitness   /?video=lifetime-fitness   301
+/commercial-construction-blog/*   /#video-reel   301
+/commercial-construction-blog   /#video-reel   301
+
+# Old Squarespace gallery
+/gallery   /projects   301
+/gallery-clone-1710349385031   /projects   301
