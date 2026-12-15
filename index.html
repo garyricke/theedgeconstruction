@@ -283,12 +283,16 @@
        ============================================================ -->
   <section class="section section--light" id="story" aria-labelledby="story-heading">
     <div class="container story-feature">
-      <a class="story-feature-img" href="/stories/factory-in-the-field" tabindex="-1" aria-hidden="true"><img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_900/v1797364020/edge2026/stories/factory-in-the-field/gantry.png" srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_500/v1797364020/edge2026/stories/factory-in-the-field/gantry.png 500w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,w_900/v1797364020/edge2026/stories/factory-in-the-field/gantry.png 900w" sizes="(max-width: 860px) 92vw, 600px" width="1080" height="960" loading="lazy" alt=""></a>
+      <a class="story-feature-img" id="story-play" href="/stories/factory-in-the-field" aria-label="Play the video: A Factory In The Field, 1 minute 44 seconds">
+        <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_960/v1797365665/edge2026/stories/factory-in-the-field/aerial.jpg" srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_640/v1797365665/edge2026/stories/factory-in-the-field/aerial.jpg 640w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_960/v1797365665/edge2026/stories/factory-in-the-field/aerial.jpg 960w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_1400/v1797365665/edge2026/stories/factory-in-the-field/aerial.jpg 1400w, https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto:good,w_1920/v1797365665/edge2026/stories/factory-in-the-field/aerial.jpg 1920w" sizes="(max-width: 860px) 92vw, 720px" width="2524" height="1696" loading="lazy" alt="Aerial view of the Lincoln Park apartment building under construction, wrapped around its courtyard">
+        <span class="story-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+        <span class="story-time" aria-hidden="true">1:44</span>
+      </a>
       <div>
         <span class="eyebrow">Featured Story</span>
         <h2 class="section-title" id="story-heading">They needed room for a&nbsp;crane. <em>We&nbsp;moved the&nbsp;factory.</em></h2>
         <p class="section-body">How we built the walls of a 132-unit Lincoln Park apartment building right on its own floor&nbsp;deck.</p>
-        <a class="btn btn-primary btn-arrow" href="/stories/factory-in-the-field">Watch the&nbsp;story</a>
+        <a class="btn btn-primary btn-arrow" href="/stories/factory-in-the-field">Read the&nbsp;story</a>
       </div>
     </div>
   </section>
@@ -1263,6 +1267,11 @@
       unmuteBtn.hidden = true;
     });
     modalVideo.addEventListener('volumechange', () => { if (!modalVideo.muted) unmuteBtn.hidden = true; });
+
+    // --- Featured story: its play button opens the same video here ---
+    const storyCard = cards.find(c => c.dataset.slug === 'factory-in-the-field');
+    const storyPlay = document.getElementById('story-play');
+    if (storyCard && storyPlay) storyPlay.addEventListener('click', e => { e.preventDefault(); storyCard.click(); });
 
     // --- Deep link: /?video=<slug> (email signatures use /watch/<slug>) ---
     // Opens that video over the "Watch Us Work" section; closing it leaves
